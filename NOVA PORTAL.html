@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Portal — Fictional Grade Mockup</title>
+<style>
+:root{--line:#bdbdbd;--soft:#f4f3f1;--ink:#171717;--blue:#2e6f9c;--active:#cce9dc}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px Arial,Helvetica,sans-serif;background:white}
+.demo{padding:7px 12px;text-align:center;background:#fff1c9;border-bottom:1px solid #d7bf79;color:#59450b;font-size:12px;font-weight:bold;letter-spacing:.04em}
+.top{height:47px;background:#fafafa;border-bottom:1px solid #bbb;display:flex;align-items:center;padding:0 15px;gap:20px}
+.back{font-size:32px}.search{margin:auto;width:326px;max-width:48vw;padding:9px 11px;border:1px solid #aaa;border-radius:4px;background:#46433e;color:#eee}
+.help{border:1px solid #ccc;padding:5px 8px;color:#2874a6}
+h1{font-size:22px;margin:0;padding:15px 9px;background:#f0efec;border-bottom:1px solid #aaa}
+.term{padding:17px 12px 9px;background:#faf9f7;border-bottom:1px solid #aaa;position:relative}
+.term strong{display:block;font-size:18px;margin-bottom:3px}.term span{display:block;margin-top:4px}
+.change{position:absolute;left:294px;top:17px;padding:10px 20px;background:white;border:1px solid #555;border-radius:4px;color:var(--blue);font-size:16px}
+.layout{display:grid;grid-template-columns: minmax(235px,21%) 1fr;min-height:calc(100vh - 165px)}
+aside{background:#faf9f7;border-right:1px solid #aaa}
+.nav{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid #c5c5c5;background:transparent;padding:15px 11px;min-height:59px;font:16px Arial;cursor:pointer}
+.nav:hover{background:#eee}.nav.active{background:var(--active);font-weight:bold}
+.ico{width:22px;flex:0 0 22px;font-size:20px;color:#4d5965;text-align:center}
+main{padding:22px 16px;min-width:0}
+.heading{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:22px}
+.small-icon{color:#2e6f9c;font-size:17px}
+.summary{border:1px solid var(--line);margin-bottom:22px}
+.summary-row{display:flex;align-items:center;justify-content:center;gap:28px;padding:16px;border-bottom:1px solid var(--line)}
+.summary-row:last-child{border-bottom:0}.summary-row b{color:#555}.chev{margin-left:auto;color:#555;font-size:22px}
+.count{text-align:right;font-weight:bold;font-size:14px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:13px 8px;text-align:left}th{background:#faf9f7}td:first-child{font-weight:bold}
+.grade{font-weight:bold;color:#202020}.percent{font-weight:bold}
+.row-button{border:0;background:none;font:inherit;text-align:left;padding:0;cursor:pointer;font-weight:bold}
+.row-button:hover{color:var(--blue);text-decoration:underline}
+.detail{margin-top:18px;padding:14px;border:1px solid #bbb;background:#fafafa;display:none}.detail.show{display:block}
+.placeholder{border:1px solid #c5c5c5;padding:24px;background:#fff;min-height:170px;line-height:1.6}
+.note{font-size:12px;color:#666;margin-top:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;border-right:0}.nav{font-size:13px;padding:10px 7px;min-height:54px}main{padding:16px 9px}th,td{font-size:12px;padding:9px 5px}.change{left:auto;right:12px}.summary-row{justify-content:space-between}.search{width:55vw}.help{display:none}}
+@media(max-width:430px){aside{grid-template-columns:1fr}.nav{min-height:43px}table{font-size:11px}th:nth-child(2),td:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<div class="demo">FICTIONAL CLASS PROJECT MOCKUP — NOT AN OFFICIAL NOVA STUDENT RECORD</div>
+<header class="top"><span class="back" aria-hidden="true">‹</span><div class="search">⌕ &nbsp; Search in Menu</div><span class="help">?</span><span class="help">?</span></header>
+<h1 id="pageTitle">View Grades</h1>
+<section class="term"><strong>2026 Fall</strong>Northern Virginia Community College<span>Credit</span><button class="change" onclick="showPage('Change Term')">Change</button></section>
+<div class="layout">
+<aside aria-label="Student portal menu">
+<button class="nav" onclick="showPage('Academic Progress Summary')"><span class="ico">▣</span>Academic Progress Summary</button>
+<button class="nav" onclick="showPage('Academic Progress')"><span class="ico">▤</span>Academic Progress</button>
+<button class="nav" onclick="showPage('My Academic Requirements')"><span class="ico">▥</span>My Academic Requirements</button>
+<button class="nav" onclick="showPage('Advisors')"><span class="ico">♟</span>Advisors</button>
+<button class="nav" onclick="showPage('Request Major/Plan Change')"><span class="ico">▧</span>Request Major/Plan Change</button>
+<button class="nav" onclick="showPage('Course History & Grades')"><span class="ico">▦</span>Course History &amp; Grades</button>
+<button class="nav active" onclick="showPage('View Grades')"><span class="ico">▣</span>View Grades by College &amp; Term</button>
+<button class="nav" onclick="showPage('Request Official Transcript')"><span class="ico">▤</span>Request Official Transcript</button>
+<button class="nav" onclick="showPage('View Unofficial Transcript')"><span class="ico">▧</span>View Unofficial Transcript</button>
+<button class="nav" onclick="showPage('What-if Report')"><span class="ico">▱</span>What-if Report</button>
+<button class="nav" onclick="showPage('Apply for Graduation')"><span class="ico">♧</span>Apply for Graduation</button>
+<button class="nav" onclick="showPage('View Graduation Applications')"><span class="ico">▣</span>View Graduation Applications</button>
+<button class="nav" onclick="showPage('Graduation Application Dates')"><span class="ico">▦</span>Graduation Application Dates</button>
+</aside>
+<main id="content">
+<h2 class="heading">Grade Details <span class="small-icon">▣ ▫</span></h2>
+<section class="summary">
+<div class="summary-row"><b>Term GPA</b><strong>3.750</strong><span class="chev">›</span></div>
+<div class="summary-row"><b>Cumulative GPA</b><strong>3.750</strong><span class="chev">›</span></div>
+</section>
+<div class="count">6 rows</div>
+<table>
+<thead><tr><th>Class</th><th>Units</th><th>Grading</th><th>Grade</th><th>Percentage</th><th></th></tr></thead>
+<tbody>
+<tr><td><button class="row-button" onclick="showCourse('ART 101 — Art History','92%','A')">ART 101</button></td><td>3.00</td><td>Graded</td><td class="grade">A</td><td class="percent">92%</td><td>›</td></tr>
+<tr><td><button class="row-button" onclick="showCourse('ART 121','94%','A')">ART 121</button></td><td>3.00</td><td>Graded</td><td class="grade">A</td><td class="percent">94%</td><td>›</td></tr>
+<tr><td><button class="row-button" onclick="showCourse('ART 131','89%','B')">ART 131</button></td><td>3.00</td><td>Graded</td><td class="grade">B</td><td class="percent">89%</td><td>›</td></tr>
+<tr><td><button class="row-button" onclick="showCourse('PHT 101 — Photography','96%','A')">PHT 101</button></td><td>3.00</td><td>Graded</td><td class="grade">A</td><td class="percent">96%</td><td>›</td></tr>
+<tr><td><button class="row-button" onclick="showCourse('SDV 100','87%','B')">SDV 100</button></td><td>1.00</td><td>Graded</td><td class="grade">B</td><td class="percent">87%</td><td>›</td></tr>
+<tr><td><button class="row-button" onclick="showCourse('ENG 111 — English','91%','A')">ENG 111</button></td><td>3.00</td><td>Graded</td><td class="grade">A</td><td class="percent">91%</td><td>›</td></tr>
+</tbody></table>
+<div id="detail" class="detail"></div>
+<p class="note">Fictional classroom interface. All student information and grades shown are illustrative.</p>
+</main>
+</div>
+<script>
+function showPage(name){
+ document.getElementById('pageTitle').textContent=name;
+ document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.textContent.trim().replace(/\s+/g,' ')===name || (name==='View Grades' && b.textContent.includes('View Grades'))));
+ const content=document.getElementById('content');
+ if(name==='View Grades'){
+  location.hash='grades';
+  content.innerHTML=`<h2 class="heading">Grade Details <span class="small-icon">▣ ▫</span></h2>
+  <section class="summary"><div class="summary-row"><b>Term GPA</b><strong>3.750</strong><span class="chev">›</span></div><div class="summary-row"><b>Cumulative GPA</b><strong>3.750</strong><span class="chev">›</span></div></section>
+  <div class="count">6 rows</div><table><thead><tr><th>Class</th><th>Units</th><th>Grading</th><th>Grade</th><th>Percentage</th></tr></thead><tbody>
+  <tr><td>ART 101 — Art History</td><td>3.00</td><td>Graded</td><td>A</td><td>92%</td></tr><tr><td>ART 121</td><td>3.00</td><td>Graded</td><td>A</td><td>94%</td></tr><tr><td>ART 131</td><td>3.00</td><td>Graded</td><td>B</td><td>89%</td></tr><tr><td>PHT 101 — Photography</td><td>3.00</td><td>Graded</td><td>A</td><td>96%</td></tr><tr><td>SDV 100</td><td>1.00</td><td>Graded</td><td>B</td><td>87%</td></tr><tr><td>ENG 111 — English</td><td>3.00</td><td>Graded</td><td>A</td><td>91%</td></tr></tbody></table><p class="note">Fictional classroom interface. All student information and grades shown are illustrative.</p>`;
+ }else{
+  location.hash=encodeURIComponent(name.toLowerCase().replaceAll(' ','-'));
+  content.innerHTML=`<h2 class="heading">${name}</h2><div class="placeholder"><strong>${name}</strong><p>This section is included in the fictional portal navigation. Its controls are illustrative and are not connected to NOVA systems.</p><button onclick="showPage('View Grades')">Return to View Grades</button></div><p class="note">Fictional classroom interface. This page does not submit requests or access student records.</p>`;
+ }
+}
+function showCourse(course,percentage,grade){
+ const box=document.getElementById('detail');box.classList.add('show');
+ box.innerHTML=`<strong>${course}</strong><p>Grade: ${grade} &nbsp; | &nbsp; Percentage: ${percentage}</p><p>Course detail view — fictional sample information.</p>`;
+}
+</script>
+</body></html>
